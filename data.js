@@ -242,7 +242,7 @@ window.MONSTERS = [
 {"id":"radobaan","name":"Radobaan","cls":"Brute Wyvern","gen":6,"kind":"base","size":"L","base":null,"in":[6],"el":["Sleep"],"ic":{"6":[6,63]},"latest":[6,63]},
 {"id":"rafma","name":"Rafma","cls":"Herbivore","gen":8,"kind":"base","size":"S","base":null,"in":[8],"ic":{"8":[8,43]},"latest":[8,43]},
 {"id":"raging-brachydios","name":"Raging Brachydios","cls":"Brute Wyvern","gen":4,"kind":"variant","size":"L","base":"brachydios","in":[4,5,6],"fr":"Brachydios tempête","el":["Blast"],"ic":{"4":[4,61],"5":[5,87],"6":[6,64]},"latest":[6,64],"first":[4,61]},
-{"id":"rajang","name":"Rajang","cls":"Fanged Beast","gen":1,"kind":"base","size":"L","base":null,"in":[2,4,5,6,7],"el":["Thunder"],"ic":{"1":[2,57],"2":[2,57],"4":[4,62],"5":[5,88],"6":[6,65],"7":[7,77]},"latest":[7,77],"first":[2,57]},
+{"id":"rajang","name":"Rajang","cls":"Fanged Beast","gen":2,"kind":"base","size":"L","base":null,"in":[2,4,5,6,7],"el":["Thunder"],"ic":{"2":[2,57],"4":[4,62],"5":[5,88],"6":[6,65],"7":[7,77]},"latest":[7,77],"first":[2,57]},
 {"id":"rakna-kadaki","name":"Rakna-Kadaki","cls":"Temnoceran","gen":7,"kind":"base","size":"L","base":null,"in":[7],"el":["Fire"],"ic":{"7":[7,78]},"latest":[7,78]},
 {"id":"raphinos","name":"Raphinos","cls":"Wingdrake","gen":6,"kind":"base","size":"S","base":null,"in":[6],"ic":{"6":[6,66]},"latest":[6,66]},
 {"id":"rathalos","name":"Rathalos","cls":"Flying Wyvern","gen":1,"kind":"base","size":"L","base":null,"in":[1,2,3,4,5,6,7,8],"el":["Fire","Poison"],"ic":{"1":[1,30],"2":[2,58],"3":[3,59],"4":[4,63],"5":[5,89],"6":[6,67],"7":[7,79],"8":[8,44]},"latest":[8,44],"first":[1,30]},

@@ -166,7 +166,7 @@ const I18N = {
   en: {
     docTitle: "Monster Hunter Favorites", h1: ["", "Monster Hunter", " Favorites"],
     lead: "Click a cell to pick your favorite monster for that generation and class. The trophies hold your favorite of each row and column.",
-    mode: "Mode", icons: "Icons", iconGame: "Per game", iconRecent: "Latest", iconEra: "Original",
+    mode: "Sort columns", icons: "Icons", iconGame: "Per game", iconRecent: "Latest", iconEra: "Original",
     image: "Create image", copyPicks: "Copy my picks",
     unique: "No duplicates", uniqueInfo: "No duplicates: each monster can only be picked once in the grid (favorites don't count).",
     shotCta: "Create the image of my favorites", shotCtaLead: "Your grid and everything you voted for, in one image to save or share.",
@@ -212,7 +212,7 @@ const I18N = {
   fr: {
     docTitle: "Favoris Monster Hunter", h1: ["Favoris ", "Monster Hunter", ""],
     lead: "Clique une case pour choisir ton monstre préféré de cette génération et de cette classe. Les trophées gardent ton préféré de chaque ligne et de chaque colonne.",
-    mode: "Mode", icons: "Icônes", iconGame: "Du jeu", iconRecent: "Récentes", iconEra: "D'origine",
+    mode: "Ranger les colonnes", icons: "Icônes", iconGame: "Du jeu", iconRecent: "Récentes", iconEra: "D'origine",
     image: "Créer l'image", copyPicks: "Copier mes choix",
     unique: "Sans doublon", uniqueInfo: "Sans doublon : chaque monstre ne peut être choisi qu'une fois dans la grille (les préférés ne comptent pas).",
     shotCta: "Créer l'image de mes favoris", shotCtaLead: "Ta grille et tout ce que tu as voté, dans une seule image à enregistrer ou partager.",
@@ -423,7 +423,10 @@ function renderStatic() {
   for (const seg of $("lang").querySelectorAll("[data-l]")) seg.classList.toggle("on", seg.dataset.l === state.lang);
   $("lang").setAttribute("aria-label", t.langAria);
   $("hintText").textContent = t.hint;
-  $("mode").innerHTML = Object.entries(MODES).map(([id, md]) => `<option value="${id}">${esc(L(md.name))}</option>`).join("");
+  // Boutons de mode, chacun avec un aperçu des couleurs de ses premières colonnes.
+  const sw = (md) => (md.by === "element" ? ELEMENTS : CLASSES).slice(0, 4).map((c) => `<i style="--c:${c.col}"></i>`).join("");
+  $("modes").innerHTML = Object.entries(MODES).map(([id, md]) =>
+    `<button type="button" role="radio" data-mode="${id}" aria-checked="${id === state.mode}"><span class="sw" aria-hidden="true">${sw(md)}</span>${esc(L(md.name))}</button>`).join("");
 }
 
 // ---------- Grille ----------
@@ -534,7 +537,7 @@ function render() {
   renderCats();
   renderCount();
   renderDz();
-  $("mode").value = state.mode;
+  for (const b of $("modes").querySelectorAll("[data-mode]")) b.setAttribute("aria-checked", String(b.dataset.mode === state.mode));
   $("iconset").value = state.icons;
   $("uniq")?.setAttribute("aria-checked", String(isUnique()));
   let info = L(MODES[state.mode].txt);
@@ -1045,7 +1048,18 @@ $("lang").addEventListener("click", () => {
   render();
   $("lang").focus();
 });
-$("mode").addEventListener("change", () => { state.mode = $("mode").value; save(); render(); });
+function setMode(id) {
+  if (!MODES[id] || id === state.mode) return;
+  state.mode = id; save(); render();
+  $("modes").querySelector(`[data-mode="${id}"]`)?.focus();
+}
+$("modes").addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); });
+$("modes").addEventListener("keydown", (e) => { // flèches : mode précédent / suivant
+  const ids = Object.keys(MODES), d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (!d) return;
+  e.preventDefault();
+  setMode(ids[(ids.indexOf(state.mode) + d + ids.length) % ids.length]);
+});
 $("uniq")?.addEventListener("click", () => { state.unique = !state.unique; save(); render(); });
 $("iconset").addEventListener("change", () => { state.icons = $("iconset").value; save(); render(); });
 $("exp").addEventListener("click", () => { const t = T(); dialog(t.copyTitle,

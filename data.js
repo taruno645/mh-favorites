@@ -4,7 +4,7 @@ window.MONSTERS = [
 {"id":"acidic-glavenus","name":"Acidic Glavenus","cls":"Brute Wyvern","gen":6,"kind":"sub","size":"L","base":"glavenus","in":[6],"fr":"Glavenus acide","el":[],"ic":{"6":[6,0]},"latest":[6,0]},
 {"id":"agnaktor","name":"Agnaktor","cls":"Leviathan","gen":3,"kind":"base","size":"L","base":null,"in":[3,5],"el":["Fire"],"ic":{"3":[3,1],"5":[5,0]},"latest":[5,0],"first":[3,1]},
 {"id":"ahtal-ka","name":"Ahtal-Ka","cls":"Neopteron","gen":5,"kind":"base","size":"L","base":null,"in":[5],"el":[],"ic":{"5":[5,1]},"latest":[5,1]},
-{"id":"ajarakan","name":"Ajarakan","cls":"Fanged Beast","gen":8,"kind":"base","size":"L","base":null,"in":[8],"el":["Fire"],"ic":{"8":[8,0]},"latest":[8,0]},
+{"id":"ajarakan","name":"Ajarakan","cls":"Fanged Beast","gen":8,"kind":"base","size":"L","base":null,"in":[8],"el":["Fire","Blast"],"ic":{"8":[8,0]},"latest":[8,0]},
 {"id":"akantor","name":"Akantor","cls":"Flying Wyvern","gen":2,"kind":"base","size":"L","base":null,"in":[2,3,4,5],"el":["Fire"],"ic":{"2":[2,0],"3":[3,2],"4":[4,0],"5":[5,2]},"latest":[5,2],"first":[2,0]},
 {"id":"aknosom","name":"Aknosom","cls":"Bird Wyvern","gen":7,"kind":"base","size":"L","base":null,"in":[7],"el":["Fire"],"ic":{"7":[7,0]},"latest":[7,0]},
 {"id":"alatreon","name":"Alatreon","cls":"Elder Dragon","gen":3,"kind":"base","size":"L","base":null,"in":[3,5,6],"el":["Fire","Water","Thunder","Ice","Dragon"],"ic":{"3":[6,1],"5":[6,1],"6":[6,1]},"latest":[6,1]},

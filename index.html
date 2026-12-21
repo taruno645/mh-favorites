@@ -39,13 +39,16 @@ select{padding-right:30px}
 .modeinfo{margin:10px 0 0;color:var(--dim);font-size:15px;max-width:90ch}
 /* Choix du mode : deux grands boutons sur leur propre ligne */
 .modes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px}
-.mlbl{font-weight:700;font-size:17px}
+.mlbl{font:700 18px/1 Cinzel,Georgia,serif}
 .seg2{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:#0e1113;border:2px solid var(--red);box-shadow:0 0 0 4px #e0482f1f;max-width:100%}
 .seg2 button{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 18px;border:0;border-radius:10px;background:transparent;color:var(--dim);font-size:18px;font-weight:700;cursor:pointer}
 .seg2 button:hover{color:var(--ink);background:#1d2327}
 .seg2 button[aria-checked=true]{background:var(--red);color:#fff}
-.seg2 .sw{display:inline-grid;grid-template-columns:repeat(2,9px);gap:2px}
-.seg2 .sw i{width:9px;height:9px;border-radius:2px;background:var(--c);box-shadow:0 0 0 1px #0007}
+.seg2 .sw{display:inline-flex;gap:3px}
+.seg2 .mt{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:var(--c);color:#fff;box-shadow:0 0 0 1px #0008;overflow:hidden}
+.seg2 .mt svg{width:19px;height:19px;filter:drop-shadow(0 1px 1px #0006)}
+.seg2 .mt .ico{margin:-3px;filter:drop-shadow(0 1px 1px #0008)}
+@media(max-width:600px){.seg2{display:flex}.seg2 button{flex:1 1 100%;justify-content:flex-start}}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .top h1{flex:1 1 auto}
 .langsw{flex:none;display:inline-flex;align-items:center;gap:2px;min-height:44px;margin-top:2px;padding:4px 5px 4px 12px;border-radius:999px;border:2px solid var(--gold);background:#1d1910;color:var(--gold);font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 0 0 4px #d9b75a1f}
@@ -168,7 +171,7 @@ textarea{width:100%;min-height:160px;border-radius:8px;border:1px solid var(--li
   </div>
   <p class="lead" data-t="lead">Click a cell to pick your favorite monster for that generation and class. The trophies hold your favorite of each row and column.</p>
   <div class="modes">
-    <span class="mlbl" id="modeLbl" data-t="mode">Sort columns</span>
+    <span class="mlbl" id="modeLbl" data-t="mode">MODE:</span>
     <div class="seg2" id="modes" role="radiogroup" aria-labelledby="modeLbl"></div>
   </div>
   <p class="modeinfo" id="modeinfo"></p>

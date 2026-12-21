@@ -166,7 +166,7 @@ const I18N = {
   en: {
     docTitle: "Monster Hunter Favorites", h1: ["", "Monster Hunter", " Favorites"],
     lead: "Click a cell to pick your favorite monster for that generation and class. The trophies hold your favorite of each row and column.",
-    mode: "Sort columns", icons: "Icons", iconGame: "Per game", iconRecent: "Latest", iconEra: "Original",
+    mode: "MODE:", icons: "Icons", iconGame: "Per game", iconRecent: "Latest", iconEra: "Original",
     image: "Create image", copyPicks: "Copy my picks",
     unique: "No duplicates", uniqueInfo: "No duplicates: each monster can only be picked once in the grid (favorites don't count).",
     shotCta: "Create the image of my favorites", shotCtaLead: "Your grid and everything you voted for, in one image to save or share.",
@@ -212,7 +212,7 @@ const I18N = {
   fr: {
     docTitle: "Favoris Monster Hunter", h1: ["Favoris ", "Monster Hunter", ""],
     lead: "Clique une case pour choisir ton monstre préféré de cette génération et de cette classe. Les trophées gardent ton préféré de chaque ligne et de chaque colonne.",
-    mode: "Ranger les colonnes", icons: "Icônes", iconGame: "Du jeu", iconRecent: "Récentes", iconEra: "D'origine",
+    mode: "MODE :", icons: "Icônes", iconGame: "Du jeu", iconRecent: "Récentes", iconEra: "D'origine",
     image: "Créer l'image", copyPicks: "Copier mes choix",
     unique: "Sans doublon", uniqueInfo: "Sans doublon : chaque monstre ne peut être choisi qu'une fois dans la grille (les préférés ne comptent pas).",
     shotCta: "Créer l'image de mes favoris", shotCtaLead: "Ta grille et tout ce que tu as voté, dans une seule image à enregistrer ou partager.",
@@ -409,6 +409,24 @@ const cellLabel = (k) => {
   return isSpecialKey(k) ? `${g} · ${T()[k[0] === "l" ? "like" : "hate"]}` : `${g} · ${clsLabel(k.slice(1).split("|")[1])}`;
 };
 
+// ---------- Icônes des boutons de mode ----------
+// « Par classe » : trois monstres sur la couleur de leur classe ; « Par élément » : feu, eau, foudre.
+const EL_GLYPH = {
+  Fire: "M12 2c.6 3.4 4.8 5.6 4.8 11a4.8 4.8 0 0 1-9.6 0c0-2.6 1.4-4 2.2-5.8.4 1.4 1 2.4 2 3 .6-2.8.6-5.4.6-8.2Z",
+  Water: "M12 2.5C9 7 6.5 10.2 6.5 14a5.5 5.5 0 0 0 11 0c0-3.8-2.5-7-5.5-11.5Z",
+  Thunder: "M13.5 2 5 13.5h5.5L9.5 22 19 10h-5.6l1.6-8Z",
+};
+const MODE_CLASS_ICONS = [["Flying Wyvern", "rathalos"], ["Fanged Wyvern", "zinogre"], ["Elder Dragon", "velkhana"]];
+function modeTiles(md) {
+  if (md.by === "element") {
+    return Object.entries(EL_GLYPH).map(([n, d]) => `<i class="mt" style="--c:${ELEMENTS.find((e) => e.name === n).col}"><svg viewBox="0 0 24 24"><path fill="currentColor" d="${d}"/></svg></i>`).join("");
+  }
+  return MODE_CLASS_ICONS.map(([cn, mid]) => {
+    const m = byId[mid], r = m && iconRef(m, COL_TOP);
+    return `<i class="mt" style="--c:${CLASSES.find((c) => c.name === cn).col}">${r ? `<span class="ico" style="${spriteStyle(r, 38)}"></span>` : ""}</i>`;
+  }).join("");
+}
+
 // ---------- Textes fixes de la page ----------
 function renderStatic() {
   const t = T();
@@ -423,10 +441,9 @@ function renderStatic() {
   for (const seg of $("lang").querySelectorAll("[data-l]")) seg.classList.toggle("on", seg.dataset.l === state.lang);
   $("lang").setAttribute("aria-label", t.langAria);
   $("hintText").textContent = t.hint;
-  // Boutons de mode, chacun avec un aperçu des couleurs de ses premières colonnes.
-  const sw = (md) => (md.by === "element" ? ELEMENTS : CLASSES).slice(0, 4).map((c) => `<i style="--c:${c.col}"></i>`).join("");
+  // Boutons de mode : chacun montre trois petites têtes de colonne, comme dans la grille.
   $("modes").innerHTML = Object.entries(MODES).map(([id, md]) =>
-    `<button type="button" role="radio" data-mode="${id}" aria-checked="${id === state.mode}"><span class="sw" aria-hidden="true">${sw(md)}</span>${esc(L(md.name))}</button>`).join("");
+    `<button type="button" role="radio" data-mode="${id}" aria-checked="${id === state.mode}"><span class="sw" aria-hidden="true">${modeTiles(md)}</span>${esc(L(md.name))}</button>`).join("");
 }
 
 // ---------- Grille ----------

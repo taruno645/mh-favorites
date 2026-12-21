@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favoris Monster Hunter</title>
+<meta name="claude:search" content="A grid for picking your favorite Monster Hunter monsters by generation and class (Flying Wyvern, Elder Dragon, Fanged Beast…), with a button to switch between English and French names. Click a cell, pick a monster from its game icons, then fill bonus categories such as flagship, calamity, deviant or overrated. Dark grid with colored columns, like the Ultimate Favorite Pokémon Picker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@700;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#15191c;--panel:#1f2529;--line:#2f373d;--ink:#ece6da;--dim:#a9a397;--red:#e0482f;--gold:#d9b75a;--cell:76px;--head:150px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Barlow Semi Condensed",system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+a{color:var(--gold)}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+header.band{padding-bottom:16px;background:radial-gradient(120% 140% at 85% 0%,#3a1a14 0%,transparent 55%),var(--bg)}
+h1{font:900 clamp(32px,5vw,50px)/1.05 Cinzel,Georgia,serif;margin:0 0 8px;letter-spacing:.01em}
+h1 b{color:var(--red);font-weight:900}
+.lead{margin:0;color:var(--dim);max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:18px}
+.bar label{display:flex;align-items:center;gap:8px;color:var(--dim)}
+.switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
+.switch:hover{border-color:#566069}
+.switch .knob{position:relative;width:40px;height:22px;border-radius:11px;background:#3a4147;transition:background .15s}
+.switch .knob::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#cfc8bb;transition:transform .15s}
+.switch[aria-checked="true"]{border-color:var(--red)}
+.switch[aria-checked="true"] .knob{background:var(--red)}
+.switch[aria-checked="true"] .knob::after{transform:translateX(18px);background:#fff}
+select,.btn{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:0 12px;font-size:16px}
+select{padding-right:30px}
+.btn{cursor:pointer;font-weight:600}
+.btn:hover{border-color:#566069}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.modeinfo{margin:10px 0 0;color:var(--dim);font-size:15px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.top h1{flex:1 1 auto}
+.langsw{flex:none;display:inline-flex;align-items:center;gap:2px;min-height:44px;margin-top:2px;padding:4px 5px 4px 12px;border-radius:999px;border:2px solid var(--gold);background:#1d1910;color:var(--gold);font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 0 0 4px #d9b75a1f}
+.langsw:hover{background:#2b2416}
+.langsw .globe{width:20px;height:20px;margin-right:6px}
+.langsw .seg{padding:6px 11px;border-radius:999px;line-height:1}
+.langsw .seg.on{background:var(--gold);color:#1d1910}
+.ch.sp{justify-content:flex-start}
+.dzbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px max(4vw,16px) 0}
+.dzbar p{margin:0;color:var(--dim);max-width:70ch;flex:1 1 260px}
+.dzbtn{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid #ffe9a8;background:#2a2312;color:#ffe9a8;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 4px #ffe9a81a}
+.dzbtn svg{width:26px;height:26px}
+.dzbtn:hover{background:#3a3018}
+.dzbtn[aria-pressed=true]{background:#ffe9a8;color:#3a2610;box-shadow:0 0 0 5px #ffe9a85c}
+.marking .dzbar p{color:#ffe9a8}
+.marking .c.on,.marking .box.on{cursor:copy;outline:2px dashed #ffe9a8;outline-offset:-4px}
+.marking .c:not(.on),.marking .box:not(.on){cursor:default;opacity:.55}
+.dz{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#ffe9a8;color:#3a2610;display:grid;place-items:center;box-shadow:0 1px 3px #0009;z-index:1;pointer-events:none}
+.dz svg{width:14px;height:14px}
+.box,.tile{position:relative}
+.box .dz{top:6px;right:6px;width:26px;height:26px}
+button.gh{border:0;font:inherit;color:inherit;text-align:left;cursor:copy}
+.marking .gh[data-gen]{outline:2px dashed #ffe9a8;outline-offset:-4px}
+.gh .np{display:block;margin-top:2px;color:#ffe9a8;font-weight:700}
+.gh.unp .num{color:#ffe9a8}
+.box .dz svg{width:16px;height:16px}
+.ch .spi{width:36px;height:36px;margin:2px 0 auto;color:#fff;filter:drop-shadow(0 2px 2px #0006)}
+.c .spe{position:absolute;inset:14px;display:grid;place-items:center;opacity:.16}
+.c .spe svg{width:100%;height:100%;color:#fff}
+.gb{position:relative;width:max-content}
+.hint{display:flex;align-items:flex-end;width:max-content;margin-top:2px;visibility:hidden}
+.hint.placed{visibility:visible}
+.hint .arrow{width:92px;height:70px;flex:none;color:#ffd970}
+.bubble{display:flex;align-items:center;gap:10px;max-width:34ch;margin:0 -6px 30px 0;padding:10px 16px 10px 12px;border-radius:20px;background:#ffe9a8;color:#3a2610;font:700 21px/1.15 Caveat,"Comic Sans MS",cursive;rotate:-1.5deg;box-shadow:0 8px 20px #0007}
+.bubble svg{width:30px;height:30px;flex:none;color:#d0567a}
+.count{margin-left:auto;color:var(--dim)}
+.count b{color:var(--ink);font-size:20px}
+
+/* Grille */
+.wrap{overflow-x:auto;padding:0 max(4vw,16px) 8px;scrollbar-color:#4a535a transparent}
+.grid{display:grid;gap:2px;width:max-content;background:#0b0d0f;border:2px solid #0b0d0f;border-radius:10px;overflow:hidden}
+.c{width:var(--cell);height:var(--cell);position:relative;border:0;padding:0;display:grid;place-items:center;background:var(--tint);cursor:pointer}
+.c:hover{filter:brightness(1.25)}
+.c.off{cursor:default;background:repeating-linear-gradient(135deg,#1a1f22 0 6px,#161a1d 6px 12px)}
+.c.off:hover{filter:none}
+.ico{display:block;flex:none;position:relative}
+.c .emb{position:absolute;left:10px;top:10px;filter:grayscale(1) brightness(1.4);opacity:.13}
+.c .nm,.tile .nm{position:relative;font-size:13px;line-height:1.05;text-align:center;padding:2px;font-weight:600}
+.ch{height:92px;width:var(--cell);background:var(--col);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px 3px 6px;text-align:center;color:#fff;text-shadow:0 1px 2px #0008;font-weight:700;font-size:13px;line-height:1.05;position:relative;overflow:hidden}
+.ch .ico{margin-bottom:auto;filter:drop-shadow(0 2px 2px #0006)}
+.corner{height:92px;width:var(--head);background:var(--panel);display:grid;place-items:center;font:700 22px/1.05 Cinzel,serif;text-align:center;padding:6px;position:sticky;left:0;z-index:3}
+.gh{width:var(--head);height:var(--cell);background:#101315;position:sticky;left:0;z-index:2;display:flex;align-items:center;gap:8px;padding:0 6px 0 10px;overflow:hidden}
+.gh .num{font:900 28px/1 Cinzel,serif;min-width:52px;color:var(--ink);position:relative}
+.gh .gm{font-size:13px;line-height:1.15;color:var(--dim);position:relative}
+.gh .flag{position:absolute;right:-6px;top:50%;translate:0 -50%;opacity:.28}
+.tr{--tint:#2a2516}
+.trh{background:linear-gradient(160deg,#6b5620,#3a2f12)}
+.cup{width:34px;height:34px;color:var(--gold)}
+.gh.trg{justify-content:center;gap:6px;background:#2a2516;color:var(--gold);font-weight:700}
+
+/* Catégories */
+.cats{background:#0e1113;margin-top:28px;border-top:1px solid var(--line)}
+h2{font:700 clamp(24px,3vw,32px)/1.1 Cinzel,serif;margin:0 0 6px}
+.cats .lead{margin-bottom:18px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.shotcta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:36px;text-align:center;color:var(--dim)}
+.btn.big{display:inline-flex;align-items:center;gap:10px;min-height:56px;max-width:100%;padding:8px 26px;text-align:left;font-size:19px;border-radius:12px;box-shadow:0 6px 22px rgba(224,72,47,.35)}
+.btn.big:hover{filter:brightness(1.08)}
+.cat{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.cat h3{margin:0;font-size:16px;line-height:1.15;font-weight:700;min-height:2.3em;display:flex;align-items:end}
+.box{width:104px;height:104px;border-radius:10px;border:2px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer;padding:4px}
+.box:hover{border-color:var(--gold)}
+.box .ph{color:#59626a;font-size:40px;line-height:1}
+.pickname{font-size:14px;color:var(--dim);min-height:1.2em;margin-top:-4px}
+.cat.pair{grid-column:span 2}
+.pairbox{display:flex;gap:12px;justify-content:center}
+.box .phl{display:block;font-size:13px;color:#7a838b;margin-top:-6px}
+.box:has(.phl){align-content:center}
+.wpn{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wpn img{object-fit:contain}
+.noicon{display:grid;place-items:center;width:100%;height:100%;font:700 13px/1.05 Cinzel,serif;text-align:center;color:#f3d6c8;background:radial-gradient(circle,#5a1a1a,#220a0a);border-radius:8px;padding:4px}
+.crimson{filter:sepia(1) saturate(6) hue-rotate(-40deg) brightness(.85)}
+.white{filter:grayscale(1) brightness(2.2) contrast(.85)}
+
+footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:4px 0;max-width:90ch}
+
+/* Fenêtre de choix */
+.ov{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov.show{display:flex}
+.dlg{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:min(760px,100%);max-height:min(86vh,900px);display:flex;flex-direction:column;box-shadow:0 20px 60px #000a}
+.dh{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dh h3{margin:0;font:700 20px/1.15 Cinzel,serif;flex:1 1 220px}
+.dh input{flex:1 1 200px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.db{overflow:auto;padding:8px 16px 16px}
+.db h4{margin:14px 0 6px;font-size:14px;color:var(--dim);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.tile{border:1px solid transparent;border-radius:10px;background:#0f1214;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;cursor:pointer;min-height:100px}
+.tile:hover{border-color:var(--gold)}
+.tile.sel{border-color:var(--red);background:#2b1612}
+.tile.used{opacity:.4;cursor:not-allowed}
+.tile.used:hover{border-color:transparent}
+.tile .at{font-size:13px;line-height:1;color:var(--dim)}
+.c.dup{outline:3px solid var(--red);outline-offset:-3px}
+.empty{color:var(--dim);margin:16px 0}
+.df{display:flex;gap:10px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+textarea{width:100%;min-height:160px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:10px;font:14px/1.4 ui-monospace,Consolas,monospace}
+.msg{color:var(--dim);margin:8px 0 0}
+.shot{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+
+@media(max-width:600px){.langsw{font-size:14px}.langsw .globe{display:none}.bubble{font-size:19px;max-width:28ch}:root{--head:104px}.gh .num{font-size:22px;min-width:38px}.gh .gm{display:none}.corner{font-size:16px}.count{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.c,.box,.tile{transition:filter .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <h1 id="h1"><b>Monster Hunter</b> Favorites</h1>
+    <button class="langsw" id="lang" type="button" aria-label="Passer le site en français"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3C9.4 5.6 8.2 8.6 8.2 12s1.2 6.4 3.8 9"/></svg><span class="seg on" data-l="en" lang="en">EN</span><span class="seg" data-l="fr" lang="fr">FR</span></button>
+  </div>
+  <p class="lead" data-t="lead">Click a cell to pick your favorite monster for that generation and class. The trophies hold your favorite of each row and column.</p>
+  <div class="bar">
+    <label for="mode"><span data-t="mode">Mode</span>
+      <select id="mode"></select>
+    </label>
+    <button type="button" class="switch" id="uniq" role="switch" aria-checked="false"><span class="knob" aria-hidden="true"></span><span data-t="unique">No duplicates</span></button>
+    <label for="iconset"><span data-t="icons">Icons</span>
+      <select id="iconset">
+        <option value="game" data-t="iconGame">Per game</option>
+        <option value="recent" data-t="iconRecent">Latest</option>
+        <option value="era" data-t="iconEra">Original</option>
+      </select>
+    </label>
+    <button class="btn main" id="shot" type="button" data-t="image">Create image</button>
+    <button class="btn" id="exp" type="button" data-t="copyPicks">Copy my picks</button>
+    <button class="btn" id="imp" type="button" data-t="import">Import</button>
+    <button class="btn" id="reset" type="button" data-t="clearAll">Clear all</button>
+    <span class="count" id="count"></span>
+  </div>
+  <p class="modeinfo" id="modeinfo"></p>
+</header>
+
+<div class="wrap"><div class="gb"><div class="hint" id="hint"><p class="bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.8 4.5 6.6 4.5c2.2 0 3.7 1.2 5.4 3.1 1.7-1.9 3.2-3.1 5.4-3.1 3.8 0 5.7 4.1 4.2 7.4C19.5 16.4 12 21 12 21Z"/></svg><span id="hintText">Psst! Love a monster that didn't find a spot anywhere else? Don't worry, it gets its own cozy little place right here!</span></p><svg class="arrow" viewBox="0 0 92 70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16C30 2 60 10 62 62"/><path d="M52 50l10 13 10-11"/></svg></div><div class="grid" id="grid" role="grid" aria-label="Favorites grid"><p class="empty" style="padding:20px">Loading monsters…</p></div></div></div>
+
+<div class="dzbar">
+  <button class="dzbtn" id="dzbtn" type="button" aria-pressed="false" aria-label="Brush: mark monsters you've never fought"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 3.3a1 1 0 0 0-1.4 0L11 11.6l1.4 1.4 8.3-8.3a1 1 0 0 0 0-1.4ZM9.6 13c-1.9 0-3.3 1.4-3.3 3.3 0 1-.6 1.9-1.6 2.4 1 .9 2.3 1.3 3.6 1.3 2.6 0 4.6-2 4.6-4.6 0-.6-.1-1.1-.4-1.6L9.6 13Z"/></svg></button>
+  <p id="dzText">Never fought a monster, or want to vote for the design only? Click the brush, then click that monster or a generation number: those picks become votes for the design.</p>
+</div>
+
+<section class="cats band">
+  <h2 data-t="catsTitle">Categories</h2>
+  <p class="lead" data-t="catsLead">Your favorites by theme, across every generation.</p>
+  <div class="cg" id="cats"></div>
+  <div class="shotcta">
+    <button class="btn main big" id="shot2" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 5h3l1.5-2h7L17 5h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm8 3.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg><span data-t="shotCta">Create the image of my favorites</span></button>
+    <p data-t="shotCtaLead">Your grid and everything you voted for, in one image to save or share.</p>
+  </div>
+</section>
+
+<footer class="band">
+  <p data-t-html="footer1">Monster icons and classes: <a href="https://monsterhunterwiki.org/">The Monster Hunter Wiki</a> (CC BY-SA) and the <a href="https://monsterhunter.fandom.com/">Monster Hunter Wiki on Fandom</a>. French names: <a href="https://kiranico.com/">Kiranico</a> and <a href="https://mogapedia.fandom.com/fr/">Mogapédia</a>. Monster Hunter and its monsters belong to CAPCOM.</p>
+  <p data-t-html="footer2">Unofficial fan site, inspired by the <a href="https://cajunavenger.github.io/">Ultimate Favorite Pokémon Picker</a>. Your picks stay in this browser.</p>
+</footer>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <div class="dh">
+      <h3 id="dt"></h3>
+      <input id="q" type="search" placeholder="Search a monster" aria-label="Search a monster" autocomplete="off">
+    </div>
+    <div class="db" id="db"></div>
+    <div class="df" id="df"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -201,7 +201,7 @@ window.MONSTERS = [
 {"id":"melynx","name":"Melynx","cls":"Lynian","gen":1,"kind":"base","size":"S","base":null,"in":[1,2,3,4,5,7],"ic":{"1":[1,24],"2":[2,48],"3":[3,51],"4":[4,51],"5":[5,75],"7":[7,67]},"latest":[7,67],"first":[1,24]},
 {"id":"mernos","name":"Mernos","cls":"Wingdrake","gen":6,"kind":"base","size":"S","base":null,"in":[6,8],"ic":{"6":[6,51],"8":[8,33]},"latest":[8,33],"first":[6,51]},
 {"id":"mizutsune","name":"Mizutsune","cls":"Leviathan","gen":5,"kind":"base","size":"L","base":null,"in":[5,7,8],"el":["Water"],"ic":{"5":[5,76],"7":[7,68],"8":[8,34]},"latest":[8,34],"first":[5,76]},
-{"id":"molten-tigrex","name":"Molten Tigrex","cls":"Flying Wyvern","gen":4,"kind":"rare","size":"L","base":"tigrex","in":[4],"fr":"Tigrex magma","el":["Fire"],"ic":{"4":[4,52]},"latest":[4,52]},
+{"id":"molten-tigrex","name":"Molten Tigrex","cls":"Flying Wyvern","gen":4,"kind":"rare","size":"L","base":"tigrex","in":[4],"fr":"Tigrex magma","el":["Blast"],"ic":{"4":[4,52]},"latest":[4,52]},
 {"id":"monoblos","name":"Monoblos","cls":"Flying Wyvern","gen":1,"kind":"base","size":"L","base":null,"in":[1,2,4],"el":[],"ic":{"1":[1,25],"2":[2,49],"4":[4,53]},"latest":[4,53],"first":[1,25]},
 {"id":"moofah","name":"Moofah","cls":"Herbivore","gen":5,"kind":"base","size":"S","base":null,"in":[5],"ic":{"5":[5,77]},"latest":[5,77]},
 {"id":"mosswine","name":"Mosswine","cls":"Herbivore","gen":1,"kind":"base","size":"S","base":null,"in":[1,2,5,6],"ic":{"1":[1,26],"2":[2,50],"5":[5,78],"6":[6,52]},"latest":[6,52],"first":[1,26]},

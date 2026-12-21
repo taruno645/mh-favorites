@@ -106,7 +106,8 @@ const CATS = [
   { id: "flagship", t: { en: "Flagship monster", fr: "Monstre de jaquette" }, names: ["Rathalos", "Kushala Daora", "Tigrex", "Nargacuga", "Lagiacrus", "Zinogre", "Brachydios", "Gore Magala", "Seregios", "Glavenus", "Valstrax", "Nergigante", "Velkhana", "Magnamalo", "Malzeno", "Arkveld"] },
   // Boss finaux de chaque jeu, d'après la liste de monsterhunterwiki.org donnée par l'utilisateur :
   // boss de l'histoire hors ligne, puis boss final en ligne ou d'après-jeu. Rangés par jeu ; le nombre
-  // est la génération (ligne de la grille) dont on prend l'icône. Dans MH4U, « Apex Seregios » est
+  // est la génération (ligne de la grille) dont on prend l'icône. Retirés à la demande de l'utilisateur :
+  // Zorah Magdaros, Fatalis (Iceborne), Thunder Serpent Narwa, Arkveld et Gogmazios (Wilds). Dans MH4U, « Apex Seregios » est
   // un état de Seregios, qui n'est pas un monstre à part dans les données : on propose Seregios.
   { id: "final", t: { en: "Final boss", fr: "Boss final" }, groups: [
       [{ en: "MH", fr: "MH" }, ["Monoblos", "Lao-Shan Lung"], 1],
@@ -121,11 +122,11 @@ const CATS = [
       [{ en: "4 Ultimate", fr: "4 Ultimate" }, ["Seregios", "Rusted Kushala Daora", "Gogmazios"], 4],
       [{ en: "Generations", fr: "Generations" }, ["Glavenus", "Nakarkos"], 5],
       [{ en: "Generations Ultimate", fr: "Generations Ultimate" }, ["Valstrax", "Ahtal-Ka"], 5],
-      [{ en: "World", fr: "World" }, ["Zorah Magdaros", "Xeno'jiiva"], 6],
-      [{ en: "Iceborne", fr: "Iceborne" }, ["Shara Ishvalda", "Fatalis"], 6],
-      [{ en: "Rise", fr: "Rise" }, ["Magnamalo", "Thunder Serpent Narwa", "Narwa the Allmother"], 7],
+      [{ en: "World", fr: "World" }, ["Xeno'jiiva"], 6],
+      [{ en: "Iceborne", fr: "Iceborne" }, ["Shara Ishvalda"], 6],
+      [{ en: "Rise", fr: "Rise" }, ["Magnamalo", "Narwa the Allmother"], 7],
       [{ en: "Sunbreak", fr: "Sunbreak" }, ["Gaismagorm", "Primordial Malzeno"], 7],
-      [{ en: "Wilds", fr: "Wilds" }, ["Zoh Shia", "Arkveld", "Gogmazios"], 8],
+      [{ en: "Wilds", fr: "Wilds" }, ["Zoh Shia"], 8],
     ] },
   { id: "calamity", t: { en: "Calamity", fr: "Calamité" }, names: ["Fatalis", "Crimson Fatalis", "Old Fatalis", "Alatreon", "Dire Miralis", "Safi'jiiva"] },
   { id: "colossal", t: { en: "Colossal monster", fr: "Monstre colossal" }, names: ["Lao-Shan Lung", "Ashen Lao-Shan Lung", "Yama Tsukami", "Shen Gaoren", "Jhen Mohran", "Hallowed Jhen Mohran", "Ceadeus", "Goldbeard Ceadeus", "Dah'ren Mohran", "Dalamadur", "Shah Dalamadur", "Gogmazios", "Zorah Magdaros", "Kulve Taroth", "Safi'jiiva", "Dire Miralis", "Fatalis", "Crimson Fatalis", "Old Fatalis", "Zoh Shia"] },

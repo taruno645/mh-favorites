@@ -2,7 +2,7 @@
 
 A grid for picking your favorite Monster Hunter monsters, one row per generation (a game and its expansion) and one column per monster class, or per element in the "By element" mode. Trophies hold your favorite of each row and column, and the categories below cover flagships, final bosses, subspecies, your favorite weapon and more. Switch between English and French names, then save your picks as an image.
 
-Site: https://trauno645.github.io/mh-favorites/
+Site: https://taruno645.github.io/mh-favorites/
 
 Inspired by the [Ultimate Favorite Pokémon Picker](https://cajunavenger.github.io/).
 

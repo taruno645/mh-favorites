@@ -7,7 +7,7 @@ window.MONSTERS = [
 {"id":"ajarakan","name":"Ajarakan","cls":"Fanged Beast","gen":8,"kind":"base","size":"L","base":null,"in":[8],"el":["Fire"],"ic":{"8":[8,0]},"latest":[8,0]},
 {"id":"akantor","name":"Akantor","cls":"Flying Wyvern","gen":2,"kind":"base","size":"L","base":null,"in":[2,3,4,5],"el":["Fire"],"ic":{"2":[2,0],"3":[3,2],"4":[4,0],"5":[5,2]},"latest":[5,2],"first":[2,0]},
 {"id":"aknosom","name":"Aknosom","cls":"Bird Wyvern","gen":7,"kind":"base","size":"L","base":null,"in":[7],"el":["Fire"],"ic":{"7":[7,0]},"latest":[7,0]},
-{"id":"alatreon","name":"Alatreon","cls":"Elder Dragon","gen":3,"kind":"base","size":"L","base":null,"in":[3,5,6],"el":["Fire","Thunder","Ice","Dragon"],"ic":{"3":[6,1],"5":[6,1],"6":[6,1]},"latest":[6,1]},
+{"id":"alatreon","name":"Alatreon","cls":"Elder Dragon","gen":3,"kind":"base","size":"L","base":null,"in":[3,5,6],"el":["Fire","Water","Thunder","Ice","Dragon"],"ic":{"3":[6,1],"5":[6,1],"6":[6,1]},"latest":[6,1]},
 {"id":"almudron","name":"Almudron","cls":"Leviathan","gen":7,"kind":"base","size":"L","base":null,"in":[7],"el":["Water"],"ic":{"7":[7,1]},"latest":[7,1]},
 {"id":"altaroth","name":"Altaroth","cls":"Neopteron","gen":3,"kind":"base","size":"S","base":null,"in":[3,4,5,7],"ic":{"3":[3,3],"4":[4,1],"5":[5,3],"7":[7,2]},"latest":[7,2],"first":[3,3]},
 {"id":"amatsu","name":"Amatsu","cls":"Elder Dragon","gen":3,"kind":"base","size":"L","base":null,"in":[3,5,7],"el":["Water","Thunder","Other"],"ic":{"3":[5,4],"5":[5,4],"7":[7,3]},"latest":[7,3],"first":[5,4]},

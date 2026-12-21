@@ -540,14 +540,17 @@ function render() {
   for (const b of $("modes").querySelectorAll("[data-mode]")) b.setAttribute("aria-checked", String(b.dataset.mode === state.mode));
   $("iconset").value = state.icons;
   $("uniq")?.setAttribute("aria-checked", String(isUnique()));
-  let info = L(MODES[state.mode].txt);
+  // Pas de texte explicatif sous les modes (retiré à la demande de l'utilisateur) : la ligne ne sert
+  // qu'à l'interrupteur « Sans doublon », pour signaler les doublons faits avant de l'activer.
+  let info = "";
   if (isUnique()) { // doublons faits avant d'activer l'interrupteur : on les signale sans rien effacer
-    info += " " + T().uniqueInfo;
+    info = T().uniqueInfo;
     const ids = Object.keys(state.picks).filter(isLiveGridKey).map((k) => state.picks[k].split("@")[0]);
     const dups = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))].filter((id) => byId[id]).map((id) => nameOf(byId[id]));
     if (dups.length) info += T().dupInfo(dups.join(", "), dups.length);
   }
   $("modeinfo").textContent = info;
+  $("modeinfo").hidden = !info;
 }
 
 // ---------- Fenêtre de choix ----------

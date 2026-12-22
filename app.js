@@ -147,6 +147,8 @@ const CATS = [
   { id: "fight", t: { en: "Favorite fight", fr: "Combat préféré" }, all: true },
   { id: "music", t: { en: "Best theme music", fr: "Meilleur thème musical" }, all: true },
   { id: "ecology", t: { en: "Favorite ecology", fr: "Écologie préférée" }, all: true },
+  // L'arme que l'on joue : une seule case, avec les 14 types d'armes.
+  { id: "mainweapon", t: { en: "Main weapon", fr: "Arme principale" }, weapons: true },
   // Deux cases côte à côte : le type d'arme (x|weapon) et le monstre dont elle vient (x|weapon-m).
   { id: "weapon", t: { en: "Favorite weapon", fr: "Arme préférée" }, pair: true },
   { id: "armor", t: { en: "Favorite armor set", fr: "Set d'armure préféré" }, all: true },

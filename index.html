@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Favoris Monster Hunter</title>
-<meta name="claude:search" content="A grid for picking your favorite Monster Hunter monsters by generation and class (Flying Wyvern, Elder Dragon, Fanged Beast…), with a button to switch between English and French names. Click a cell, pick a monster from its game icons, then fill bonus categories such as flagship, calamity, deviant or overrated. Dark grid with colored columns, like the Ultimate Favorite Pokémon Picker.">
+<meta name="claude:search" content="A grid for picking your favorite Monster Hunter monsters by game and class (Flying Wyvern, Elder Dragon, Fanged Beast…), with a button to switch between English and French names. Click a cell, pick a monster from its game icons, then fill bonus categories such as flagship, calamity, deviant or overrated. Dark grid with colored columns, like the Ultimate Favorite Pokémon Picker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@700;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -72,7 +72,8 @@ select{padding-right:30px}
 .box .dz{top:6px;right:6px;width:26px;height:26px}
 button.gh{border:0;font:inherit;color:inherit;text-align:left;cursor:copy}
 .marking .gh[data-gen]{outline:2px dashed #ffe9a8;outline-offset:-4px}
-.gh .np{display:block;margin-top:2px;color:#ffe9a8;font-weight:700}
+.gh .dz{top:auto;bottom:4px}
+.gh .np{color:#ffe9a8;font-weight:700}
 .gh.unp .num{color:#ffe9a8}
 .box .dz svg{width:16px;height:16px}
 .ch .spi{width:36px;height:36px;margin:2px 0 auto;color:#fff;filter:drop-shadow(0 2px 2px #0006)}
@@ -101,8 +102,10 @@ button.gh{border:0;font:inherit;color:inherit;text-align:left;cursor:copy}
 .ch .ico{margin-bottom:auto;filter:drop-shadow(0 2px 2px #0006)}
 .corner{height:92px;width:var(--head);background:var(--panel);display:grid;place-items:center;font:700 22px/1.05 Cinzel,serif;text-align:center;padding:6px;position:sticky;left:0;z-index:3}
 .gh{width:var(--head);height:var(--cell);background:#101315;position:sticky;left:0;z-index:2;display:flex;align-items:center;gap:8px;padding:0 6px 0 10px;overflow:hidden}
-.gh .num{font:900 28px/1 Cinzel,serif;min-width:52px;color:var(--ink);position:relative}
-.gh .gm{font-size:13px;line-height:1.15;color:var(--dim);position:relative}
+.gh .gt{display:flex;flex-direction:column;gap:4px;min-width:0;position:relative}
+.gh .num{font:900 18px/1 Cinzel,serif;color:var(--ink)}
+.gh .gm{font-size:13px;line-height:1.15;color:var(--dim)}
+.gh .gm:empty{display:none}
 .gh .flag{position:absolute;right:-6px;top:50%;translate:0 -50%;opacity:.28}
 .tr{--tint:#2a2516}
 .trh{background:linear-gradient(160deg,#6b5620,#3a2f12)}
@@ -159,7 +162,7 @@ textarea{width:100%;min-height:160px;border-radius:8px;border:1px solid var(--li
 .msg{color:var(--dim);margin:8px 0 0}
 .shot{max-width:100%;border-radius:8px;border:1px solid var(--line)}
 
-@media(max-width:600px){.langsw{font-size:14px}.langsw .globe{display:none}.bubble{font-size:19px;max-width:28ch}:root{--head:104px}.gh .num{font-size:22px;min-width:38px}.gh .gm{display:none}.corner{font-size:16px}.count{margin-left:0}}
+@media(max-width:600px){.langsw{font-size:14px}.langsw .globe{display:none}.bubble{font-size:19px;max-width:28ch}:root{--head:104px}.gh{padding-left:8px}.gh .num{font-size:12.5px}.gh .gm{display:none}.corner{font-size:16px}.count{margin-left:0}}
 @media(prefers-reduced-motion:no-preference){.c,.box,.tile{transition:filter .12s,border-color .12s}}
 </style>
 </head>
@@ -169,7 +172,7 @@ textarea{width:100%;min-height:160px;border-radius:8px;border:1px solid var(--li
     <h1 id="h1"><b>Monster Hunter</b> Favorites</h1>
     <button class="langsw" id="lang" type="button" aria-label="Passer le site en français"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3C9.4 5.6 8.2 8.6 8.2 12s1.2 6.4 3.8 9"/></svg><span class="seg on" data-l="en" lang="en">EN</span><span class="seg" data-l="fr" lang="fr">FR</span></button>
   </div>
-  <p class="lead" data-t="lead">Click a cell to pick your favorite monster for that generation and class. The trophies hold your favorite of each row and column.</p>
+  <p class="lead" data-t="lead">Click a cell to pick your favorite monster for that game and class. The trophies hold your favorite of each row and column.</p>
   <div class="modes">
     <span class="mlbl" id="modeLbl" data-t="mode">MODE:</span>
     <div class="seg2" id="modes" role="radiogroup" aria-labelledby="modeLbl"></div>
@@ -196,12 +199,12 @@ textarea{width:100%;min-height:160px;border-radius:8px;border:1px solid var(--li
 
 <div class="dzbar">
   <button class="dzbtn" id="dzbtn" type="button" aria-pressed="false" aria-label="Brush: mark monsters you've never fought"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 3.3a1 1 0 0 0-1.4 0L11 11.6l1.4 1.4 8.3-8.3a1 1 0 0 0 0-1.4ZM9.6 13c-1.9 0-3.3 1.4-3.3 3.3 0 1-.6 1.9-1.6 2.4 1 .9 2.3 1.3 3.6 1.3 2.6 0 4.6-2 4.6-4.6 0-.6-.1-1.1-.4-1.6L9.6 13Z"/></svg></button>
-  <p id="dzText">Never fought a monster, or want to vote for the design only? Click the brush, then click that monster or a generation number: those picks become votes for the design.</p>
+  <p id="dzText">Never fought a monster, or want to vote for the design only? Click the brush, then click that monster or a game's name: those picks become votes for the design.</p>
 </div>
 
 <section class="cats band">
   <h2 data-t="catsTitle">Categories</h2>
-  <p class="lead" data-t="catsLead">Your favorites by theme, across every generation.</p>
+  <p class="lead" data-t="catsLead">Your favorites by theme, across every game.</p>
   <div class="cg" id="cats"></div>
   <div class="shotcta">
     <button class="btn main big" id="shot2" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 5h3l1.5-2h7L17 5h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm8 3.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg><span data-t="shotCta">Create the image of my favorites</span></button>

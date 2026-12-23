@@ -1,14 +1,15 @@
 {
 // ---------- Données fixes ----------
+// Une ligne de la grille = un jeu (name), avec ses versions et extensions (games).
 const GENS = [
-  { n: 1, num: "I", games: "MH · MH G · Freedom", flag: "rathalos" },
-  { n: 2, num: "II", games: "Dos · Freedom 2 · Freedom Unite", flag: "tigrex" },
-  { n: 3, num: "III", games: "Tri · Portable 3rd · 3 Ultimate", flag: "lagiacrus" },
-  { n: 4, num: "IV", games: "MH4 · 4 Ultimate", flag: "gore-magala" },
-  { n: 5, num: "V", games: "Generations · Generations Ultimate", flag: "valstrax" },
-  { n: 6, num: "VI", games: "World · Iceborne", flag: "nergigante" },
-  { n: 7, num: "VII", games: "Rise · Sunbreak", flag: "magnamalo" },
-  { n: 8, num: "VIII", games: "Wilds", flag: "arkveld" },
+  { n: 1, name: "MH1", games: "MH G · Freedom", flag: "rathalos" },
+  { n: 2, name: "MH2", games: "Dos · Freedom 2 · Freedom Unite", flag: "tigrex" },
+  { n: 3, name: "MH3", games: "Tri · Portable 3rd · 3 Ultimate", flag: "lagiacrus" },
+  { n: 4, name: "MH4", games: "4 Ultimate", flag: "gore-magala" },
+  { n: 5, name: "Generations", games: "Generations Ultimate", flag: "valstrax" },
+  { n: 6, name: "World", games: "Iceborne", flag: "nergigante" },
+  { n: 7, name: "Rise", games: "Sunbreak", flag: "magnamalo" },
+  { n: 8, name: "Wilds", games: "", flag: "arkveld" },
 ];
 
 // Classes du wiki : identifiant (anglais), couleur de colonne, monstre emblème, nom français.
@@ -74,7 +75,7 @@ function migratePicks(picks) {
 // Modes de la grille : chacun choisit les types de monstres affichés (kinds), s'il ajoute les
 // petits monstres (small) et ce que sont les colonnes (by : classes, ou « element »).
 // Le sélecteur liste ce tableau. Types possibles : base, sub, rare, variant, deviant, crossover.
-// Dans tous les modes, un monstre apparaît dans chaque génération où il est présent.
+// Dans tous les modes, un monstre apparaît dans chaque jeu où il est présent.
 // « Sans doublon » n'est pas un mode : c'est un interrupteur (state.unique) valable pour tous.
 const MODES = {
   standard: { kinds: ["base", "sub", "rare", "variant", "deviant"], small: false,
@@ -106,7 +107,7 @@ const CATS = [
   { id: "flagship", t: { en: "Flagship monster", fr: "Monstre de jaquette" }, names: ["Rathalos", "Kushala Daora", "Tigrex", "Nargacuga", "Lagiacrus", "Zinogre", "Brachydios", "Gore Magala", "Seregios", "Glavenus", "Valstrax", "Nergigante", "Velkhana", "Magnamalo", "Malzeno", "Arkveld"] },
   // Boss finaux de chaque jeu, d'après la liste de monsterhunterwiki.org donnée par l'utilisateur :
   // boss de l'histoire hors ligne, puis boss final en ligne ou d'après-jeu. Rangés par jeu ; le nombre
-  // est la génération (ligne de la grille) dont on prend l'icône. Retirés à la demande de l'utilisateur :
+  // est la ligne de la grille (GENS) dont on prend l'icône. Retirés à la demande de l'utilisateur :
   // Zorah Magdaros, Fatalis (Iceborne), Thunder Serpent Narwa, Arkveld et Gogmazios (Wilds). Dans MH4U, « Apex Seregios » est
   // un état de Seregios, qui n'est pas un monstre à part dans les données : on propose Seregios.
   { id: "final", t: { en: "Final boss", fr: "Boss final" }, groups: [
@@ -167,25 +168,25 @@ const LINKS_FR = 'Icônes et classes des monstres : <a href="https://monsterhunt
 const I18N = {
   en: {
     docTitle: "Monster Hunter Favorites", h1: ["", "Monster Hunter", " Favorites"],
-    lead: "Click a cell to pick your favorite monster for that generation and class. The trophies hold your favorite of each row and column.",
+    lead: "Click a cell to pick your favorite monster for that game and class. The trophies hold your favorite of each row and column.",
     mode: "MODE:", icons: "Icons", iconGame: "Per game", iconRecent: "Latest", iconEra: "Original",
     image: "Create image", copyPicks: "Copy my picks",
     unique: "No duplicates", uniqueInfo: "No duplicates: each monster can only be picked once in the grid (favorites don't count).",
     shotCta: "Create the image of my favorites", shotCtaLead: "Your grid and everything you voted for, in one image to save or share.",
-    imgBest: "All-time favorite", imgLegend: "Design vote: never fought, or generation not played",
+    imgBest: "All-time favorite", imgLegend: "Design vote: never fought, or game not played",
     imgStats: (f, c, k, n, mode) => `${f} / ${c} cells · ${k} / ${n} categories · Mode: ${mode}`,
     imgFoot: "Monster Hunter Favorites · inspired by the Ultimate Favorite Pokémon Picker", import: "Import", clearAll: "Clear all",
     langBtn: "Français", langAria: "Passer le site en français",
     gridLabel: "Favorites grid", loading: "Loading monsters…", loadError: "Couldn't load the monster list. Reload the page.",
-    catsTitle: "Categories", catsLead: "Your favorites by theme, across every generation.",
+    catsTitle: "Categories", catsLead: "Your favorites by theme, across every game.",
     footer1: LINKS_EN,
     footer2: 'Unofficial fan site, inspired by the <a href="https://cajunavenger.github.io/">Ultimate Favorite Pokémon Picker</a>. Your picks stay in this browser.',
     search: "Search a monster",
     count: (f, c, k, n) => `<b>${f}</b> / ${c} cells · <b>${k}</b> / ${n} categories`,
     corner: "Your favorites", fav: "Favorite", slotWeapon: "Weapon", slotMonster: "Monster", like: "I like this monster", hate: "I hate this monster",
     hint: "Psst! Love a monster that didn't find a spot anywhere else? Don't worry, it gets its own cozy little place right here!",
-    gen: (g) => `Generation ${g}`, noMonster: "no monster", choose: "pick",
-    favGen: (g) => `Favorite of generation ${g}`, favCls: (c) => `Favorite · ${c}`, favAll: "Your all-time favorite",
+    noMonster: "no monster", choose: "pick",
+    favGen: (g) => `Favorite from ${g}`, favCls: (c) => `Favorite · ${c}`, favAll: "Your all-time favorite",
     dupTip: " (picked more than once)", dupInfo: (names) => ` Picked more than once, outlined in red: ${names}.`,
     empty: "No monster here in this mode.", remove: "Remove",
     emptyRow: "Pick monsters in this row first: its favorite is chosen among them.",
@@ -206,39 +207,39 @@ const I18N = {
     imgTitle: ["My ", "Monster Hunter", " favorites"], fileName: "monster-hunter-favorites.png",
     exportCols: ["Cell", "Pick", "Design vote"],
     dzBtn: "Brush: mark monsters you've never fought",
-    dzText: "Never fought a monster, or want to vote for the design only? Click the brush, then click that monster or a generation number: those picks become votes for the design.",
-    dzTextOn: "Click the monsters you've never fought, or a generation number if you never played it. Click the brush again when you're done.",
-    notPlayed: "Not played", ghMark: (g, on) => (on ? `Generation ${g}: not played (click to undo)` : `Generation ${g}: mark as not played`),
+    dzText: "Never fought a monster, or want to vote for the design only? Click the brush, then click that monster or a game's name: those picks become votes for the design.",
+    dzTextOn: "Click the monsters you've never fought, or a game's name if you never played it. Click the brush again when you're done.",
+    notPlayed: "Not played", ghMark: (g, on) => (on ? `${g}: not played (click to undo)` : `${g}: mark as not played`),
     dzTip: " · never fought, design vote", yes: "yes",
   },
   fr: {
     docTitle: "Favoris Monster Hunter", h1: ["Favoris ", "Monster Hunter", ""],
-    lead: "Clique une case pour choisir ton monstre préféré de cette génération et de cette classe. Les trophées gardent ton préféré de chaque ligne et de chaque colonne.",
+    lead: "Clique une case pour choisir ton monstre préféré de ce jeu et de cette classe. Les trophées gardent ton préféré de chaque ligne et de chaque colonne.",
     mode: "MODE :", icons: "Icônes", iconGame: "Du jeu", iconRecent: "Récentes", iconEra: "D'origine",
     image: "Créer l'image", copyPicks: "Copier mes choix",
     unique: "Sans doublon", uniqueInfo: "Sans doublon : chaque monstre ne peut être choisi qu'une fois dans la grille (les préférés ne comptent pas).",
     shotCta: "Créer l'image de mes favoris", shotCtaLead: "Ta grille et tout ce que tu as voté, dans une seule image à enregistrer ou partager.",
-    imgBest: "Préféré absolu", imgLegend: "Vote au design : jamais affronté, ou génération pas jouée",
+    imgBest: "Préféré absolu", imgLegend: "Vote au design : jamais affronté, ou jeu pas joué",
     imgStats: (f, c, k, n, mode) => `${f} / ${c} cases · ${k} / ${n} catégories · Mode : ${mode}`,
     imgFoot: "Favoris Monster Hunter · inspiré de l'Ultimate Favorite Pokémon Picker", import: "Importer", clearAll: "Tout effacer",
     langBtn: "English", langAria: "Switch the site to English",
     gridLabel: "Grille des favoris", loading: "Chargement des monstres…", loadError: "Impossible de charger la liste des monstres. Recharge la page.",
-    catsTitle: "Catégories", catsLead: "Tes favoris par thème, toutes générations confondues.",
+    catsTitle: "Catégories", catsLead: "Tes favoris par thème, tous jeux confondus.",
     footer1: LINKS_FR,
     footer2: 'Site de fan non officiel, inspiré de l\'<a href="https://cajunavenger.github.io/">Ultimate Favorite Pokémon Picker</a>. Tes choix restent dans ce navigateur.',
     search: "Chercher un monstre",
     count: (f, c, k, n) => `<b>${f}</b> / ${c} cases · <b>${k}</b> / ${n} catégories`,
     corner: "Tes favoris", fav: "Préféré", slotWeapon: "Arme", slotMonster: "Monstre", like: "J'aime ce monstre", hate: "Je déteste ce monstre",
     hint: "Psst ! Tu adores un monstre qui n'a pas trouvé sa place ailleurs ? Pas de panique, il a sa petite place rien que pour lui ici !",
-    gen: (g) => `Génération ${g}`, noMonster: "aucun monstre", choose: "choisir",
-    favGen: (g) => `Préféré de la génération ${g}`, favCls: (c) => `Préféré · ${c}`, favAll: "Ton préféré absolu",
+    noMonster: "aucun monstre", choose: "choisir",
+    favGen: (g) => `Préféré de ${g}`, favCls: (c) => `Préféré · ${c}`, favAll: "Ton préféré absolu",
     dupTip: " (choisi plusieurs fois)",
     dupInfo: (names, n) => ` Choisi${n > 1 ? "s" : ""} plusieurs fois, entouré${n > 1 ? "s" : ""} en rouge : ${names}.`,
     empty: "Aucun monstre ici dans ce mode.", remove: "Retirer",
     emptyRow: "Choisis d'abord des monstres dans cette ligne : son préféré se choisit parmi eux.",
     emptyCol: "Choisis d'abord des monstres dans cette colonne : son préféré se choisit parmi eux.",
     emptyAll: "Choisis d'abord des préférés dans la ligne ou la colonne « Préféré » : ton préféré absolu se choisit parmi eux.", close: "Fermer", cancel: "Annuler",
-    usedAt: (g) => `déjà en ${g}`, usedTip: (where) => `déjà choisi en ${where}`,
+    usedAt: (g) => `déjà dans ${g}`, usedTip: (where) => `déjà choisi dans ${where}`,
     copyTitle: "Copier mes choix", copyText: "Garde ce texte pour retrouver tes choix plus tard, ou envoie-le à quelqu'un.",
     copyArea: "Texte de tes choix", copy: "Copier", copied: "Copié.", copyBlocked: "Copie bloquée : le texte est sélectionné, fais Ctrl+C.",
     importTitle: "Importer des choix", importText: "Colle ici un texte copié avec « Copier mes choix ». Il remplacera tes choix actuels.",
@@ -253,9 +254,9 @@ const I18N = {
     imgTitle: ["Mes favoris ", "Monster Hunter", ""], fileName: "favoris-monster-hunter.png",
     exportCols: ["Case", "Choix", "Vote au design"],
     dzBtn: "Pinceau : marquer les monstres jamais affrontés",
-    dzText: "Tu n'as jamais affronté un monstre ou tu veux voter uniquement au design ? Clique sur le pinceau, puis sur ce monstre ou sur le numéro d'une génération : ces choix deviennent des votes au design.",
-    dzTextOn: "Clique sur les monstres que tu n'as jamais affrontés, ou sur le numéro d'une génération si tu n'y as jamais joué. Reclique sur le pinceau quand tu as fini.",
-    notPlayed: "Pas jouée", ghMark: (g, on) => (on ? `Génération ${g} : pas jouée (clique pour annuler)` : `Génération ${g} : marquer comme pas jouée`),
+    dzText: "Tu n'as jamais affronté un monstre ou tu veux voter uniquement au design ? Clique sur le pinceau, puis sur ce monstre ou sur le nom d'un jeu : ces choix deviennent des votes au design.",
+    dzTextOn: "Clique sur les monstres que tu n'as jamais affrontés, ou sur le nom d'un jeu si tu n'y as jamais joué. Reclique sur le pinceau quand tu as fini.",
+    notPlayed: "Pas joué", ghMark: (g, on) => (on ? `${g} : pas joué (clique pour annuler)` : `${g} : marquer comme pas joué`),
     dzTip: " · jamais affronté, vote au design", yes: "oui",
   },
 };
@@ -271,7 +272,7 @@ const wpnHTML = (w, size, withName) => `<span class="wpn"><img src="${esc(w.img)
 const KEY = "mhfav-v1";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-// Colonnes « J'aime ce monstre » et « Je déteste ce monstre » : une case par génération (clés l1…, h1…),
+// Colonnes « J'aime ce monstre » et « Je déteste ce monstre » : une case par jeu (clés l1…, h1…),
 // pour n'importe quel monstre de la ligne.
 const HEART_D = "M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.8 4.5 6.6 4.5c2.2 0 3.7 1.2 5.4 3.1 1.7-1.9 3.2-3.1 5.4-3.1 3.8 0 5.7 4.1 4.2 7.4C19.5 16.4 12 21 12 21Z";
 const CRACK_D = "M12.6 6.9 10.4 11l2.9 2-2.1 4.4";
@@ -297,7 +298,7 @@ const isUnfought = (m) => state.unfought.includes(m.id);
 const cleanIds = (a) => (Array.isArray(a) ? [...new Set(a.filter((id) => typeof id === "string"))] : []);
 const DZ = `<span class="dz" aria-hidden="true">${BRUSH}</span>`;
 const dzBadge = (m) => (isUnfought(m) ? DZ : "");
-// Générations pas jouées : chaque choix venant de leur ligne devient aussi un vote au design.
+// Jeux pas joués : chaque choix venant de leur ligne devient aussi un vote au design.
 const cleanGens = (a) => (Array.isArray(a) ? [...new Set(a.map(Number).filter((n) => n >= 1 && n <= GENS.length))] : []);
 const isUnplayed = (n) => state.unplayed.includes(n);
 const isDz = (p) => !!(p && p.m && (isUnfought(p.m) || (p.row && isUnplayed(p.row))));
@@ -337,7 +338,7 @@ function sortMonsters() {
 }
 
 // ---------- Icônes ----------
-// Une planche d'icônes par jeu (data.js : window.ATLAS) ; une icône = [génération, case].
+// Une planche d'icônes par jeu (data.js : window.ATLAS) ; une icône = [jeu, case].
 let ATLAS = { cell: 72, cols: 12, files: {} };
 
 // « Du jeu » : sur une ligne, l'icône du jeu de cette ligne ; ailleurs la plus récente.
@@ -407,7 +408,7 @@ function cellsWith(id, exceptKey) {
   return Object.keys(state.picks).filter((k) => isLiveGridKey(k) && k !== exceptKey && state.picks[k].split("@")[0] === id);
 }
 const cellLabel = (k) => {
-  const g = T().gen(GENS[genOfKey(k) - 1].num);
+  const g = GENS[genOfKey(k) - 1].name;
   return isSpecialKey(k) ? `${g} · ${T()[k[0] === "l" ? "like" : "hate"]}` : `${g} · ${clsLabel(k.slice(1).split("|")[1])}`;
 };
 
@@ -464,14 +465,14 @@ function renderGrid() {
     const f = byId[gen.flag];
     const fr = f && f.ic && (f.ic[gen.n] || f.latest); // le monstre de jaquette, dans l'icône de son jeu
     const np = isUnplayed(gen.n);
-    const ghIn = `${fr ? `<span class="ico flag" aria-hidden="true" style="${spriteStyle(fr, 70)}"></span>` : ""}<span class="num">${gen.num}</span><span class="gm">${esc(gen.games)}${np ? `<span class="np">${esc(t.notPlayed)}</span>` : ""}</span>${np ? DZ : ""}`;
+    const ghIn = `${fr ? `<span class="ico flag" aria-hidden="true" style="${spriteStyle(fr, 70)}"></span>` : ""}<span class="gt"><span class="num">${esc(gen.name)}</span><span class="gm">${np ? `<span class="np">${esc(t.notPlayed)}</span>` : esc(gen.games)}</span></span>${np ? DZ : ""}`;
     h += marking
-      ? `<button type="button" class="gh${np ? " unp" : ""}" data-gen="${gen.n}" aria-pressed="${np}" title="${esc(t.ghMark(gen.num, np))}">${ghIn}</button>`
+      ? `<button type="button" class="gh${np ? " unp" : ""}" data-gen="${gen.n}" aria-pressed="${np}" title="${esc(t.ghMark(gen.name, np))}">${ghIn}</button>`
       : `<div class="gh${np ? " unp" : ""}">${ghIn}</div>`;
     const any = cols.some((c) => cellIdx[gen.n + "|" + c.name]);
-    for (const c of cols) h += cellHTML(`c${gen.n}|${c.name}`, c.col, byId[c.emb] ? imgHTML(byId[c.emb], gen.n, 56, "emb") : "", cellIdx[gen.n + "|" + c.name], `${t.gen(gen.num)} · ${L(c.label)}`, gen.n);
-    for (const s of SPECIAL) h += cellHTML(s.key + gen.n, s.col, `<span class="emb spe" aria-hidden="true">${s.svg}</span>`, any, `${t.gen(gen.num)} · ${t[s.id]}`, gen.n);
-    h += cellHTML(`g${gen.n}`, null, "", true, t.favGen(gen.num), gen.n, true);
+    for (const c of cols) h += cellHTML(`c${gen.n}|${c.name}`, c.col, byId[c.emb] ? imgHTML(byId[c.emb], gen.n, 56, "emb") : "", cellIdx[gen.n + "|" + c.name], `${gen.name} · ${L(c.label)}`, gen.n);
+    for (const s of SPECIAL) h += cellHTML(s.key + gen.n, s.col, `<span class="emb spe" aria-hidden="true">${s.svg}</span>`, any, `${gen.name} · ${t[s.id]}`, gen.n);
+    h += cellHTML(`g${gen.n}`, null, "", true, t.favGen(gen.name), gen.n, true);
   }
   h += `<div class="gh trg">${CUP}<span>${esc(t.fav)}</span></div>`;
   for (const c of cols) h += cellHTML(`k|${c.name}`, c.col, byId[c.emb] ? imgHTML(byId[c.emb], COL_TOP, 56, "emb") : "", true, t.favCls(L(c.label)), 0, true);
@@ -576,7 +577,7 @@ function render() {
 let curKey = null, opener = null;
 
 function byGen(list) {
-  return GENS.map((g) => [T().gen(g.num), list.filter((m) => m.gen === g.n).map((m) => ({ m, row: g.n }))])
+  return GENS.map((g) => [g.name, list.filter((m) => m.gen === g.n).map((m) => ({ m, row: g.n }))])
     .filter(([, l]) => l.length);
 }
 const named = (names) => names.map((n) => byName[n]).filter(Boolean);
@@ -613,12 +614,12 @@ function specFor(key) {
   if (key[0] === "c") {
     const [gen, cls] = key.slice(1).split("|");
     const g = GENS[+gen - 1];
-    return { title: `${t.gen(g.num)} · ${clsLabel(cls)}`, groups: [["", (cellIdx[gen + "|" + cls] || []).map((m) => ({ m, row: +gen }))]] };
+    return { title: `${g.name} · ${clsLabel(cls)}`, groups: [["", (cellIdx[gen + "|" + cls] || []).map((m) => ({ m, row: +gen }))]] };
   }
   // Trophées : comme sur le site Pokémon, on choisit seulement parmi ce qui a déjà été voté.
-  if (key[0] === "g") { // ligne : cases de la génération et « J'aime » (pas « Je déteste »)
+  if (key[0] === "g") { // ligne : cases du jeu et « J'aime » (pas « Je déteste »)
     const n = +key.slice(1), g = GENS[n - 1];
-    return { title: t.favGen(g.num), groups: [["", picked((k) => (k.startsWith(`c${n}|`) && isLiveGridKey(k)) || k === `l${n}`)]], empty: t.emptyRow };
+    return { title: t.favGen(g.name), groups: [["", picked((k) => (k.startsWith(`c${n}|`) && isLiveGridKey(k)) || k === `l${n}`)]], empty: t.emptyRow };
   }
   if (key.startsWith("k|")) { // colonne : cases de la classe
     const cls = key.slice(2);
@@ -650,7 +651,7 @@ function openPicker(key, el) {
         const nm = nameOf(m);
         const used = isUnique() && isGridKey(key) ? cellsWith(m.id, key) : [];
         if (used.length) {
-          const g = GENS[genOfKey(used[0]) - 1].num;
+          const g = GENS[genOfKey(used[0]) - 1].name;
           return `<button type="button" class="tile used" disabled data-v="${esc(v)}" data-n="${searchText(m)}" title="${esc(nm + " : " + t.usedTip(cellLabel(used[0])))}">${imgHTML(m, row, 68)}<span class="nm">${esc(nm)}</span><span class="at">${esc(t.usedAt(g))}</span></button>`;
         }
         return `<button type="button" class="tile${cur === v ? " sel" : ""}" data-v="${esc(v)}" data-n="${searchText(m)}" title="${esc(nm + (isUnfought(m) ? t.dzTip : ""))}">${imgHTML(m, row, 68)}<span class="nm">${esc(nm)}</span>${dzBadge(m)}</button>`;
@@ -903,10 +904,10 @@ async function makeImage() {
     ctx.fillStyle = rd.trophy ? "#2a2516" : "#101315"; ctx.fillRect(ox, y, HEAD - G, C);
     ctx.textAlign = "left";
     if (rd.g) {
-      ctx.fillStyle = "#ece6da"; ctx.font = "900 26px Cinzel, serif"; ctx.fillText(rd.g.num, ox + 10, y + 34);
-      if (isUnplayed(rd.g.n)) drawBrushBadge(ctx, ox + HEAD - 18, y + 14, 10);
+      ctx.fillStyle = "#ece6da"; ctx.font = "900 18px Cinzel, serif"; ctx.fillText(rd.g.name, ox + 10, y + (rd.g.games ? 30 : C / 2 + 6));
+      if (isUnplayed(rd.g.n)) drawBrushBadge(ctx, ox + HEAD - 16, y + C - 14, 10);
       ctx.fillStyle = "#a9a397"; ctx.font = "500 12px 'Barlow Semi Condensed', sans-serif";
-      wrap(ctx, rd.g.games, HEAD - 20).slice(0, 2).forEach((l, j) => ctx.fillText(l, ox + 10, y + 52 + j * 13));
+      wrap(ctx, rd.g.games, HEAD - 20).slice(0, 2).forEach((l, j) => ctx.fillText(l, ox + 10, y + 48 + j * 13));
     } else {
       ctx.fillStyle = "#d9b75a"; ctx.font = "700 16px 'Barlow Semi Condensed', sans-serif"; ctx.fillText(t.fav, ox + 10, y + C / 2 + 6);
     }
@@ -1001,7 +1002,7 @@ async function showShot() {
 document.addEventListener("click", async (e) => {
   const t = T();
   const gh = e.target.closest(".gh[data-gen]");
-  if (gh && marking) { // pinceau sur une génération : pas jouée / jouée
+  if (gh && marking) { // pinceau sur un jeu : pas joué / joué
     const n = +gh.dataset.gen;
     state.unplayed = isUnplayed(n) ? state.unplayed.filter((x) => x !== n) : [...state.unplayed, n];
     save(); render();
@@ -1101,7 +1102,7 @@ addEventListener("claude:export", (e) => {
   const rows = Object.keys(state.picks).map((k) => {
     let where = k;
     if (isGridKey(k)) where = cellLabel(k);
-    else if (k[0] === "g") where = t.favGen(GENS[+k.slice(1) - 1].num);
+    else if (k[0] === "g") where = t.favGen(GENS[+k.slice(1) - 1].name);
     else if (k.startsWith("k|")) where = t.favCls(clsLabel(k.slice(2)));
     else if (k === "all") where = t.favAll;
     else if (k.startsWith("x|")) {

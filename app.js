@@ -155,7 +155,7 @@ const CATS = [
   { id: "armor", t: { en: "Favorite armor set", fr: "Set d'armure préféré" }, all: true },
   { id: "gear", t: { en: "Favorite gear overall", fr: "Équipement préféré" }, all: true },
   { id: "overrated", t: { en: "Overrated", fr: "Surcoté" }, all: true },
-  { id: "underrated", t: { en: "Underrated", fr: "Sous-estimé" }, all: true },
+  { id: "underrated", t: { en: "Underrated", fr: "Sous-coté" }, all: true },
   { id: "overhated", t: { en: "Overhated", fr: "Trop détesté" }, all: true },
   { id: "mood", t: { en: "Same vibe as me", fr: "Même vibe que moi" }, all: true },
   { id: "monstie", t: { en: "My Monstie", fr: "Mon Monstie" }, all: true },
